@@ -6,6 +6,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateNavAuth();
 
     if (document.getElementById('cottages-grid')) {
+        // Always show the full catalogue first; filtering is an optional next step.
+        const searchInput = document.getElementById('search-input');
+        const regionFilter = document.getElementById('region-filter');
+        const priceFilter = document.getElementById('price-filter');
+
+        if (searchInput) searchInput.value = '';
+        if (regionFilter) regionFilter.value = '';
+        if (priceFilter) priceFilter.value = '';
+
         await loadCottagesToPage();
     }
 });
