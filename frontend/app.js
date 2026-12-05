@@ -293,6 +293,7 @@ function renderCottages(cottages) {
                         src="${escapeHtml(getCottageImage(cottage))}"
                         alt="${escapeHtml(cottage.name)}"
                         loading="lazy"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80';"
                     >
                 </a>
 
