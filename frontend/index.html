@@ -6,8 +6,34 @@
     <title>נופש בקליק - מערכת הזמנת צימרים יוקרתית</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="responsive.css">
+<style>
+.boutique-home {background:#f4f0e7;color:#243c30}
+.boutique-home .top-nav {position:relative;background:#18382b;padding:18px clamp(16px,5vw,70px);border-bottom:1px solid #ffffff30}
+.boutique-home .hero-header {height:clamp(480px,76vh,800px);margin:0;overflow:hidden;position:relative;isolation:isolate;justify-content:flex-start;text-align:right;background-color:#18382b}
+.boutique-home .hero-header::after {z-index:0;background:linear-gradient(270deg,rgba(9,29,20,.88),rgba(9,29,20,.42) 55%,rgba(9,29,20,.12));}
+.hero-film {position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-frame {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s ease;transform:scale(1.02)}
+.hero-frame.active {opacity:1;animation:film-pan 9s ease-out both}
+@keyframes film-pan {from{transform:scale(1.02)}to{transform:scale(1.14) translateX(-1%)}}
+.boutique-home .hero-content {position:relative;z-index:1;width:min(100%,1250px);margin:auto;padding:40px clamp(24px,7vw,100px)}
+.boutique-home .hero-content::before {margin:0 0 22px}
+.hero-eyebrow {color:#f2d29b;font-size:.9rem;letter-spacing:.12em}
+.boutique-home .hero-content h1 {font-size:clamp(2.4rem,6vw,5.4rem);max-width:780px;line-height:1.12;margin:16px 0}
+.boutique-home .hero-content p {max-width:520px;margin:0 0 30px}
+.hero-cta {display:inline-block;background:#f2d29b;color:#18382b;text-decoration:none;padding:16px 30px;border-radius:8px;font-weight:700}
+.film-toggle {position:absolute;bottom:65px;left:24px;z-index:2;background:#18382bd9;color:white;border:1px solid #ffffff80;border-radius:30px;padding:10px 18px;cursor:pointer}
+.boutique-home .filter-card {margin-top:-36px;border-radius:12px;padding:clamp(18px,3vw,36px)}
+.boutique-home .section-title {text-align:right;margin:50px 0 20px}
+.boutique-home .section-title::after {margin:12px 0}
+.home-intro {color:#52665a;line-height:1.7;margin-bottom:26px}
+.boutique-home .cottage-card {border-radius:12px;border:1px solid #ded7c9}
+.boutique-home .cottage-img-wrapper {height:clamp(210px,24vw,300px)}
+.boutique-home .book-btn {border-radius:6px}
+@media(max-width:600px){.boutique-home .hero-header{height:500px;min-height:0}.boutique-home .hero-content{padding:28px 22px 80px}.film-toggle{bottom:52px;left:16px}.boutique-home .section-title{margin-top:36px}}
+@media(prefers-reduced-motion:reduce){.hero-frame.active{animation:none}.hero-frame{transition:none}}
+</style>
 </head>
-<body>
+<body class="boutique-home">
 
     <!-- תפריט עליון יוקרתי -->
     <nav class="top-nav">
@@ -23,16 +49,20 @@
 
     <!-- באנר כניסה ראשי בטבע -->
     <header class="hero-header">
+        <div class="hero-film" aria-hidden="true"><img class="hero-frame active" alt="" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img class="hero-frame" alt="" src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"></div>
         <div class="hero-content">
-            <h1>חופשה כפרית מושלמת בטבע</h1>
-            <p>בקתות עץ מבודדות, מרחבים ירוקים ורוגע אינסופי</p>
+            <span class="hero-eyebrow">טבע • שקט • חופש</span>
+            <h1>החופשה הבאה שלכם מתחילה כאן</h1>
+            <p>בקתות עץ, מרחבים ירוקים ורגעים של שקט. מצאו את המקום שמתאים לחופשה שלכם.</p>
+            <a class="hero-cta" href="#search-area">גלו את הצימרים שלנו</a>
         </div>
+        <button class="film-toggle" type="button" aria-pressed="false">השהיית תנועה</button>
     </header>
 
     <main class="container">
         
         <!-- תיבת חיפוש וסינון חכם -->
-        <section class="filter-card">
+        <section class="filter-card" id="search-area">
             <h3>🔍 חיפוש חכם במאגר הצימרים</h3>
             <div class="filter-grid">
                 <input type="text" id="search-input" placeholder="חפשי לפי שם צימר או יישוב (למשל: אמירים)..." oninput="filterCottages()">
@@ -55,6 +85,7 @@
 
         <!-- רשת הצימרים והסוויטות -->
         <h2 class="section-title">הצימרים והסוויטות שלנו</h2>
+        <p class="home-intro">בחרו את המקום שלכם לפי אזור, מחיר ומתקנים, וגלו את כל הפרטים לפני ההזמנה.</p>
         <div id="cottages-grid" class="cottages-grid">
             <!-- נטען אוטומטית מקובץ app.js -->
         </div>
@@ -69,5 +100,17 @@
     <!-- קישור לקבצי הנתונים והלוגיקה -->
     <script src="db.js"></script>
     <script src="app.js"></script>
+<script>
+(() => {
+ const frames = [...document.querySelectorAll('.hero-frame')];
+ const toggle = document.querySelector('.film-toggle');
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0, paused=motion.matches;
+ function sync(){toggle.textContent=paused?'הפעלת תנועה':'השהיית תנועה';toggle.setAttribute('aria-pressed',String(paused));frames.forEach(f=>f.style.animationPlayState=paused?'paused':'running');}
+ toggle.addEventListener('click',()=>{paused=!paused;sync();});
+ sync();
+ setInterval(()=>{if(paused||document.hidden)return;const next=(index+1)%frames.length;if(!frames[next].complete||!frames[next].naturalWidth)return;frames[index].classList.remove('active');frames[next].classList.add('active');index=next;sync();},6500);
+})();
+</script>
 </body>
 </html>
