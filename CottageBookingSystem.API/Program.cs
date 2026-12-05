@@ -131,9 +131,9 @@ using (var schemaScope = app.Services.CreateScope())
             ALTER TABLE "Cottages" ADD COLUMN IF NOT EXISTS "Region" character varying(20) NOT NULL DEFAULT 'Center';
             ALTER TABLE "Cottages" ADD COLUMN IF NOT EXISTS "ImageUrl" character varying(1000);
             UPDATE "Cottages" SET "Region" = 'North'
-              WHERE "Location" ILIKE '%Galilee%' OR "Location" ILIKE '%Golan%' OR "Location" ILIKE '%Carmel%';
+              WHERE "Location" ILIKE '%Galilee%' OR "Location" ILIKE '%Golan%' OR "Location" ILIKE '%Carmel%' OR "Location" ILIKE '%North%' OR "Location" ILIKE '%צפון%';
             UPDATE "Cottages" SET "Region" = 'South'
-              WHERE "Location" ILIKE '%Negev%' OR "Location" ILIKE '%Eilat%' OR "Location" ILIKE '%Arava%';
+              WHERE "Location" ILIKE '%Negev%' OR "Location" ILIKE '%Eilat%' OR "Location" ILIKE '%Arava%' OR "Location" ILIKE '%South%' OR "Location" ILIKE '%דרום%';
             """);
     }
     else
@@ -144,9 +144,9 @@ using (var schemaScope = app.Services.CreateScope())
             IF COL_LENGTH('Cottages', 'ImageUrl') IS NULL
                 ALTER TABLE [Cottages] ADD [ImageUrl] nvarchar(1000) NULL;
             UPDATE [Cottages] SET [Region] = 'North'
-              WHERE [Location] LIKE '%Galilee%' OR [Location] LIKE '%Golan%' OR [Location] LIKE '%Carmel%';
+              WHERE [Location] LIKE '%Galilee%' OR [Location] LIKE '%Golan%' OR [Location] LIKE '%Carmel%' OR [Location] LIKE '%North%' OR [Location] LIKE N'%צפון%';
             UPDATE [Cottages] SET [Region] = 'South'
-              WHERE [Location] LIKE '%Negev%' OR [Location] LIKE '%Eilat%' OR [Location] LIKE '%Arava%';
+              WHERE [Location] LIKE '%Negev%' OR [Location] LIKE '%Eilat%' OR [Location] LIKE '%Arava%' OR [Location] LIKE '%South%' OR [Location] LIKE N'%דרום%';
             """);
     }
 }
