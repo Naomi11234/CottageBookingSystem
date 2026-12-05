@@ -202,7 +202,8 @@ function amenityLabel(name) {
         'hot tub': '🛁 ג׳קוזי',
         'jacuzzi': '🛁 ג׳קוזי',
         'parking': '🅿️ חניה',
-        'air conditioning': '❄️ מיזוג אוויר'
+        'air conditioning': '❄️ מיזוג אוויר',
+        'equipped kitchen':'מטבח מאובזר','balcony':'מרפסת','bbq':'מנגל','coffee machine':'מכונת קפה','tv':'טלוויזיה','private yard':'חצר פרטית','heated pool':'בריכה מחוממת','sauna':'סאונה','children playground':'מתקני משחק לילדים','underfloor heating':'חימום תת רצפתי','breakfast':'ארוחת בוקר','sea view':'נוף לים','mountain view':'נוף להרים','fireplace':'קמין','outdoor seating area':'פינת ישיבה בחוץ'
     };
 
     const text = String(name || '').trim();
@@ -240,7 +241,7 @@ function renderCottages(cottages) {
 
     if (isAdmin) {
         const addCard = document.createElement('div');
-        addCard.className = 'cottage-card';
+        addCard.className = 'cottage-card admin-add-card';
 
         addCard.style.cssText = `
             border:2px dashed #1e392a;
