@@ -407,7 +407,7 @@
             const region = document.getElementById('admin-region').value;
             const imageUrl = document.getElementById('admin-image').value.trim();
             if (!name || name.length > 150 || !locationValue || locationValue.length > 250 ||
-                !['North','Center','South'].includes(region) || (imageUrl && !/^https?:\\/\\//i.test(imageUrl)) ||
+                !['North','Center','South'].includes(region) || (imageUrl && !['https:', 'http:'].some(protocol => imageUrl.toLowerCase().startsWith(protocol + '//'))) ||
                 !Number.isFinite(pricePerNight) || pricePerNight < 0.01 || pricePerNight > 99999999 ||
                 !Number.isSafeInteger(maxGuests) || maxGuests < 1 || maxGuests > 2147483647) {
                 showStatus('בדקי שם, מיקום, מחיר חיובי ומספר אורחים תקין.', 'error');
