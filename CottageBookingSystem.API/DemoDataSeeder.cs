@@ -92,18 +92,26 @@ public static class DemoDataSeeder
             db.Cottages.Add(cottage);
         }
 
-        var cottagesWithoutImages = await db.Cottages
-            .Where(c => c.ImageUrl == null || c.ImageUrl == "")
+        // Replace old Unsplash links as well as missing images so the public gallery
+        // does not depend on the previous image host.
+        var cottagesNeedingPhotos = await db.Cottages
+            .Where(c => c.ImageUrl == null || c.ImageUrl == "" ||
+                        c.ImageUrl.Contains("images.unsplash.com"))
+            .OrderBy(c => c.Id)
             .ToListAsync();
 
-        foreach (var cottage in cottagesWithoutImages)
+        var cottagePhotoUrls = new[]
         {
-            cottage.ImageUrl = cottage.Region switch
-            {
-                "North" => "https://images.pexels.com/photos/8112843/pexels-photo-8112843.jpeg?auto=compress&cs=tinysrgb&w=1200",
-                "South" => "https://images.pexels.com/photos/7031405/pexels-photo-7031405.jpeg?auto=compress&cs=tinysrgb&w=1200",
-                _ => "https://images.pexels.com/photos/14459281/pexels-photo-14459281.jpeg?auto=compress&cs=tinysrgb&w=1200"
-            };
+            "https://images.pexels.com/photos/10530007/pexels-photo-10530007.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "https://images.pexels.com/photos/14459281/pexels-photo-14459281.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "https://images.pexels.com/photos/5563466/pexels-photo-5563466.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "https://images.pexels.com/photos/7031405/pexels-photo-7031405.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "https://images.pexels.com/photos/8112843/pexels-photo-8112843.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        };
+
+        foreach (var cottage in cottagesNeedingPhotos)
+        {
+            cottage.ImageUrl = cottagePhotoUrls[Math.Abs(cottage.Id) % cottagePhotoUrls.Length];
         }
 
         await db.SaveChangesAsync();
