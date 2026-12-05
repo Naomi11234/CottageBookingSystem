@@ -110,3 +110,12 @@ footer { background:linear-gradient(135deg,#243f30,#14291e); border-top:3px soli
  .hero-content h1 { margin-top:0; }
  .hero-content::before { margin-bottom:12px; }
 }
+
+/* Consistent boutique action controls */
+.book-btn,.hero-cta,#auth-link,#logout-btn{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.book-btn{border-radius:12px!important;background:#36543c!important;color:#fff!important;box-shadow:0 4px 12px #243b3020}
+.top-nav #auth-link{background:#f2d29b;color:#18382b;border:1px solid #f2d29b;border-radius:30px;padding:10px 18px;font-weight:700}
+@media(hover:hover){.book-btn:hover,.hero-cta:hover,#auth-link:hover{transform:translateY(-2px);box-shadow:0 6px 16px #243b3030}}
+.book-btn:active,.hero-cta:active,#auth-link:active{transform:scale(.98)}
+.book-btn:focus-visible,.hero-cta:focus-visible,#auth-link:focus-visible{outline:3px solid #b69b65;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.book-btn,.hero-cta,#auth-link,#logout-btn{transition:none}}
