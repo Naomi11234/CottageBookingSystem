@@ -16,8 +16,8 @@ using Microsoft.OpenApi.Models;
 using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
-// äâãøú çéáåø ìîñã äðúåðéí (SQL Server LocalDB)
-// áçéøú ñåâ îñã äðúåðéí ìôé ääâãøåú
+// Ã¤Ã¢Ã£Ã¸Ãº Ã§Ã©Ã¡Ã¥Ã¸ Ã¬Ã®Ã±Ã£ Ã¤Ã°ÃºÃ¥Ã°Ã©Ã­ (SQL Server LocalDB)
+// Ã¡Ã§Ã©Ã¸Ãº Ã±Ã¥Ã¢ Ã®Ã±Ã£ Ã¤Ã°ÃºÃ¥Ã°Ã©Ã­ Ã¬Ã´Ã© Ã¤Ã¤Ã¢Ã£Ã¸Ã¥Ãº
 var databaseProvider = builder.Configuration["DatabaseProvider"];
 
 if (databaseProvider == "PostgreSql")
@@ -36,7 +36,7 @@ else
         options.UseSqlServer(
             builder.Configuration.GetConnectionString("DefaultConnection")));
 }
-// äâãøú CORS ìàôùø ú÷ùåøú çì÷ä òí öã äì÷åç (Frontend)
+// Ã¤Ã¢Ã£Ã¸Ãº CORS Ã¬Ã Ã´Ã¹Ã¸ ÃºÃ·Ã¹Ã¥Ã¸Ãº Ã§Ã¬Ã·Ã¤ Ã²Ã­ Ã¶Ã£ Ã¤Ã¬Ã·Ã¥Ã§ (Frontend)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -47,7 +47,7 @@ builder.Services.AddCors(options =>
     });
 });
 
-// èòéðú äâãøåú JWT
+// Ã¨Ã²Ã©Ã°Ãº Ã¤Ã¢Ã£Ã¸Ã¥Ãº JWT
 var jwtSection = builder.Configuration.GetSection("Jwt");
 var jwtSettings = new JwtSettings(
     jwtSection["Issuer"] ?? string.Empty,
@@ -56,7 +56,7 @@ var jwtSettings = new JwtSettings(
 );
 builder.Services.AddSingleton(jwtSettings);
 
-// äâãøú àéîåú JWT
+// Ã¤Ã¢Ã£Ã¸Ãº Ã Ã©Ã®Ã¥Ãº JWT
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -77,7 +77,7 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// øéùåí ùéøåúéí åÎRepositories áÎDI (Dependency Injection)
+// Ã¸Ã©Ã¹Ã¥Ã­ Ã¹Ã©Ã¸Ã¥ÃºÃ©Ã­ Ã¥ÃŽRepositories Ã¡ÃŽDI (Dependency Injection)
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ICottageRepository, CottageRepository>();
 builder.Services.AddScoped<IBookingRepository, BookingRepository>();
@@ -88,7 +88,7 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
 builder.Services.AddControllers();
 
-// äâãøú Swagger åúîéëä áèå÷ðéí ùì JWT áîîù÷ äúéòåã
+// Ã¤Ã¢Ã£Ã¸Ãº Swagger Ã¥ÃºÃ®Ã©Ã«Ã¤ Ã¡Ã¨Ã¥Ã·Ã°Ã©Ã­ Ã¹Ã¬ JWT Ã¡Ã®Ã®Ã¹Ã· Ã¤ÃºÃ©Ã²Ã¥Ã£
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -96,7 +96,7 @@ builder.Services.AddSwaggerGen(c =>
 
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
-        Description = "äëðñ èå÷ï JWT òí äøååç ìôðéå áöåøä äáàä: Bearer {token}",
+        Description = "Ã¤Ã«Ã°Ã± Ã¨Ã¥Ã·Ã¯ JWT Ã²Ã­ Ã¤Ã¸Ã¥Ã¥Ã§ Ã¬Ã´Ã°Ã©Ã¥ Ã¡Ã¶Ã¥Ã¸Ã¤ Ã¤Ã¡Ã Ã¤: Bearer {token}",
         Name = "Authorization",
         In = ParameterLocation.Header,
         Type = SecuritySchemeType.ApiKey,
@@ -121,8 +121,38 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddAutoMapper(cfg => { }, AppDomain.CurrentDomain.GetAssemblies());
 var app = builder.Build();
 
+// Add the new optional catalog fields without dropping or recreating existing data.
+using (var schemaScope = app.Services.CreateScope())
+{
+    var database = schemaScope.ServiceProvider.GetRequiredService<AppDbContext>();
+    if (databaseProvider == "PostgreSql")
+    {
+        await database.Database.ExecuteSqlRawAsync("""
+            ALTER TABLE "Cottages" ADD COLUMN IF NOT EXISTS "Region" character varying(20) NOT NULL DEFAULT 'Center';
+            ALTER TABLE "Cottages" ADD COLUMN IF NOT EXISTS "ImageUrl" character varying(1000);
+            UPDATE "Cottages" SET "Region" = 'North'
+              WHERE "Location" ILIKE '%Galilee%' OR "Location" ILIKE '%Golan%' OR "Location" ILIKE '%Carmel%';
+            UPDATE "Cottages" SET "Region" = 'South'
+              WHERE "Location" ILIKE '%Negev%' OR "Location" ILIKE '%Eilat%' OR "Location" ILIKE '%Arava%';
+            """);
+    }
+    else
+    {
+        await database.Database.ExecuteSqlRawAsync("""
+            IF COL_LENGTH('Cottages', 'Region') IS NULL
+                ALTER TABLE [Cottages] ADD [Region] nvarchar(20) NOT NULL CONSTRAINT [DF_Cottages_Region] DEFAULT 'Center';
+            IF COL_LENGTH('Cottages', 'ImageUrl') IS NULL
+                ALTER TABLE [Cottages] ADD [ImageUrl] nvarchar(1000) NULL;
+            UPDATE [Cottages] SET [Region] = 'North'
+              WHERE [Location] LIKE '%Galilee%' OR [Location] LIKE '%Golan%' OR [Location] LIKE '%Carmel%';
+            UPDATE [Cottages] SET [Region] = 'South'
+              WHERE [Location] LIKE '%Negev%' OR [Location] LIKE '%Eilat%' OR [Location] LIKE '%Arava%';
+            """);
+    }
+}
 
-// äâãøú äÎMiddleware
+
+// Ã¤Ã¢Ã£Ã¸Ãº Ã¤ÃŽMiddleware
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -131,7 +161,7 @@ if (app.Environment.IsDevelopment())
 app.UseMiddleware<BookingConflictExceptionMiddleware>();
 app.UseHttpsRedirection();
 
-// äôòìú îãéðéåú äÎCORS
+// Ã¤Ã´Ã²Ã¬Ãº Ã®Ã£Ã©Ã°Ã©Ã¥Ãº Ã¤ÃŽCORS
 app.UseCors("AllowAll");
 
 app.UseAuthentication();
