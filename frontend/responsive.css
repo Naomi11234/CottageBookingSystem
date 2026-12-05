@@ -68,3 +68,45 @@ button, input, select, textarea { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Boutique hospitality visual refresh */
+:root { --bg-color:#f7f5ef; --primary-color:#1e392a; --accent-color:#a66b24; }
+body { background-color:#f7f5ef; }
+.hero-header { position:relative; isolation:isolate; background-blend-mode:normal; }
+.hero-header::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,rgba(15,38,25,.34),transparent 65%); pointer-events:none; }
+.hero-content h1 { letter-spacing:-.035em; line-height:1.18; }
+.hero-content p { line-height:1.7; }
+.hero-content::before { content:""; display:block; width:52px; height:3px; background:#e9c58c; margin:0 auto 20px; border-radius:4px; }
+.logo { letter-spacing:-.025em; }
+.filter-card { border-radius:24px; border:1px solid #e6dfd1; box-shadow:0 18px 48px rgba(30,57,42,.14); }
+.filter-card h3 { font-weight:600; }
+.filter-grid input,.filter-grid select { background:#faf9f5; border-color:#dedfd5; }
+.section-title { letter-spacing:-.035em; }
+.section-title::after { width:76px; background:linear-gradient(90deg,transparent,#b88745,transparent); }
+.cottage-card { border:1px solid #e5e0d5; border-radius:24px; box-shadow:0 8px 24px rgba(30,57,42,.08); }
+.cottage-img-wrapper::after { content:""; position:absolute; inset:50% 0 0; background:linear-gradient(transparent,rgba(12,29,19,.22)); pointer-events:none; }
+.badge-location { z-index:1; background:rgba(25,52,37,.86); border:1px solid #ffffff40; }
+.cottage-info h3 { line-height:1.35; }
+.card-footer { border-color:#e9e4da; }
+.price-tag { color:#925b1e; }
+.book-btn,.actions button { background:linear-gradient(135deg,#31583f,#1e392a); box-shadow:0 4px 10px #1e392a20; }
+.book-btn:hover,.actions button:hover:not(:disabled) { background:#284c35; }
+.auth-box,.booking-card,.admin-box,main > .card { border-color:#e5dfd2; border-radius:24px; }
+.auth-body { background:radial-gradient(ellipse at top,#dce8d9,#f7f5ef 72%); }
+.auth-box h2 { text-align:center; color:#1e392a; font-size:1.8rem; }
+.tab-btn { background:#f5f2e9; border-color:#dedfd5; }
+.tab-btn.active { background:#1e392a; }
+.form-group input,.admin-fields input { background:#fcfbf8; }
+.calendar-wrapper { border-color:#dedfd5; }
+footer { background:linear-gradient(135deg,#243f30,#14291e); border-top:3px solid #b88745; }
+@media(min-width:901px) {
+ .hero-header:not([style]) { min-height:480px; height: min(72vh,760px); }
+ .top-nav:not([style]) { padding:22px clamp(28px,5vw,80px); }
+ .filter-card { padding:32px; }
+ .cottage-img-wrapper { height:260px; }
+}
+@media(max-width:600px) {
+ .filter-card,.cottage-card { border-radius:18px; }
+ .hero-content h1 { margin-top:0; }
+ .hero-content::before { margin-bottom:12px; }
+}
