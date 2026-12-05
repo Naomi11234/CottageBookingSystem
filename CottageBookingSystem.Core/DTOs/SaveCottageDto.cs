@@ -12,6 +12,14 @@ public sealed class SaveCottageDto
     [RegularExpression(".*\\S.*", ErrorMessage = "Location cannot contain only whitespace.")]
     public string Location { get; set; } = string.Empty;
 
+    [Required]
+    [RegularExpression("^(North|Center|South)$")]
+    public string Region { get; set; } = "Center";
+
+    [Url]
+    [StringLength(1000)]
+    public string? ImageUrl { get; set; }
+
     [Range(typeof(decimal), "0.01", "99999999")]
     public decimal PricePerNight { get; set; }
 
