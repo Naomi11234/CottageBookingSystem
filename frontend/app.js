@@ -307,7 +307,7 @@ function renderCottages(cottages) {
                 </a>
 
                 <span class="badge-location">
-                    📍 ${escapeHtml(cottage.location)} · ${escapeHtml(({North:"צפון",Center:"מרכז",South:"דרום"})[cottage.region] || "מרכז"))}
+                    📍 ${escapeHtml(cottage.location)} · ${escapeHtml(({North:"צפון",Center:"מרכז",South:"דרום"})[cottage.region] || "מרכז")}
                 </span>
             </div>
 
