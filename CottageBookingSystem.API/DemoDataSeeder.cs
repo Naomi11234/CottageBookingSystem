@@ -93,6 +93,20 @@ public static class DemoDataSeeder
             db.Cottages.Add(cottage);
         }
 
+        var cottagesWithoutImages = await db.Cottages
+            .Where(c => c.ImageUrl == null || c.ImageUrl == "")
+            .ToListAsync();
+
+        foreach (var cottage in cottagesWithoutImages)
+        {
+            cottage.ImageUrl = cottage.Region switch
+            {
+                "North" => "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85",
+                "South" => "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85",
+                _ => "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85"
+            };
+        }
+
         await db.SaveChangesAsync();
 
         var demoPassword = configuration["DemoSeed:Password"];
