@@ -158,7 +158,9 @@
                 <form id="cottage-form">
                     <div class="admin-fields">
                         <div><label for="admin-name">שם הצימר:</label><input id="admin-name" type="text" maxlength="150" required></div>
-                        <div><label for="admin-location">מיקום:</label><input id="admin-location" type="text" maxlength="250" required></div>
+                        <div><label for="admin-location">יישוב / מיקום:</label><input id="admin-location" type="text" maxlength="250" required></div>
+                        <div><label for="admin-region">אזור בארץ:</label><select id="admin-region" required><option value="North">צפון</option><option value="Center" selected>מרכז</option><option value="South">דרום</option></select></div>
+                        <div><label for="admin-image">קישור לתמונה (URL):</label><input id="admin-image" type="url" maxlength="1000" placeholder="https://..."></div>
                         <div><label for="admin-price">מחיר ללילה (₪):</label><input id="admin-price" type="number" min="0.01" max="99999999" step="0.01" required></div>
                         <div><label for="admin-guests">מקסימום אורחים:</label><input id="admin-guests" type="number" min="1" max="2147483647" step="1" required></div>
                         <fieldset style="border:0; padding:0; margin:0;">
@@ -306,6 +308,8 @@
             editId = cottage.id;
             document.getElementById('admin-name').value = cottage.name;
             document.getElementById('admin-location').value = cottage.location;
+            document.getElementById('admin-region').value = cottage.region || 'Center';
+            document.getElementById('admin-image').value = cottage.imageUrl || '';
             document.getElementById('admin-price').value = cottage.pricePerNight;
             document.getElementById('admin-guests').value = cottage.maxGuests;
             const selected = new Set((cottage.amenities || [])
@@ -336,7 +340,7 @@
                 heading.textContent = cottage.name;
                 const description = document.createElement('p');
                 description.style.margin = '8px 0 0';
-                description.textContent = `${cottage.location} | ₪${Number(cottage.pricePerNight).toLocaleString('he-IL')} ללילה | עד ${cottage.maxGuests} אורחים`;
+                description.textContent = `${cottage.location} · ${{North:'צפון',Center:'מרכז',South:'דרום'}[cottage.region] || 'מרכז'} | ₪${Number(cottage.pricePerNight).toLocaleString('he-IL')} ללילה | עד ${cottage.maxGuests} אורחים`;
                 const amenities = document.createElement('small');
                 amenities.textContent = Array.isArray(cottage.amenities) && cottage.amenities.length ? 'מאפיינים: ' + cottage.amenities.join(', ') : '';
                 details.append(heading, description, amenities);
@@ -400,14 +404,17 @@
             const locationValue = document.getElementById('admin-location').value.trim();
             const pricePerNight = Number(document.getElementById('admin-price').value);
             const maxGuests = Number(document.getElementById('admin-guests').value);
+            const region = document.getElementById('admin-region').value;
+            const imageUrl = document.getElementById('admin-image').value.trim();
             if (!name || name.length > 150 || !locationValue || locationValue.length > 250 ||
+                !['North','Center','South'].includes(region) || (imageUrl && !/^https?:\\/\\//i.test(imageUrl)) ||
                 !Number.isFinite(pricePerNight) || pricePerNight < 0.01 || pricePerNight > 99999999 ||
                 !Number.isSafeInteger(maxGuests) || maxGuests < 1 || maxGuests > 2147483647) {
                 showStatus('בדקי שם, מיקום, מחיר חיובי ומספר אורחים תקין.', 'error');
                 return;
             }
             const amenityIds = amenityInputs.filter(input => input.checked).map(input => Number(input.value));
-            const payload = { name, location: locationValue, pricePerNight, maxGuests, amenityIds };
+            const payload = { name, location: locationValue, region, imageUrl: imageUrl || null, pricePerNight, maxGuests, amenityIds };
             if (!availableAmenities.length) {
                 showStatus('אין רשימת מתקנים זמינה מהשרת. נסי לרענן את העמוד.', 'error');
                 return;
