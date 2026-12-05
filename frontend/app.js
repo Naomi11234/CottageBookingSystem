@@ -162,12 +162,12 @@ function escapeHtml(value) {
 
 function getCottageImage(cottage) {
     const fallback =
-        'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80';
+        'https://images.pexels.com/photos/10530007/pexels-photo-10530007.jpeg?auto=compress&cs=tinysrgb&w=1200';
 
     const image = cottage.imageUrl || cottage.image || ({
-        North: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80',
-        Center: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80',
-        South: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=80'
+        North: 'https://images.pexels.com/photos/8112843/pexels-photo-8112843.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        Center: 'https://images.pexels.com/photos/14459281/pexels-photo-14459281.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        South: 'https://images.pexels.com/photos/7031405/pexels-photo-7031405.jpeg?auto=compress&cs=tinysrgb&w=1200'
     })[cottage.region] || fallback;
 
     if (!image || typeof image !== 'string') {
@@ -293,7 +293,7 @@ function renderCottages(cottages) {
                         src="${escapeHtml(getCottageImage(cottage))}"
                         alt="${escapeHtml(cottage.name)}"
                         loading="lazy"
-                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80';"
+                        onerror="this.onerror=null;this.src='https://images.pexels.com/photos/10530007/pexels-photo-10530007.jpeg?auto=compress&cs=tinysrgb&w=1200';"
                     >
                 </a>
 
