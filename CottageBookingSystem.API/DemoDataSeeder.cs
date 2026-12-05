@@ -57,7 +57,7 @@ public static class DemoDataSeeder
         var cottages = new[]
         {
             new { Name = "Mountain View Cottage", Location = "Galilee", Region = "North", ImageUrl = "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85", Price = 650m, Guests = 4, Amenities = new[] { "Wi-Fi", "Hot tub", "Parking" } },
-            new { Name = "Garden Cottage", Location = "Center", Region = "Center", ImageUrl = "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85", Price = 480m, Guests = 3, Amenities = new[] { "Wi-Fi", "Air conditioning" } },
+            new { Name = "Garden Cottage", Location = "Center", Region = "Center", ImageUrl = "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85", Price = 480m, Guests = 3, Amenities = new[] { "Wi-Fi", "Air conditioning" } },
             new { Name = "Lake View Cottage", Location = "Golan Heights", Region = "North", ImageUrl = "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85", Price = 850m, Guests = 6, Amenities = new[] { "Wi-Fi", "Pool", "Parking" } },
             new { Name = "Desert Retreat", Location = "Negev", Region = "South", ImageUrl = "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85", Price = 550m, Guests = 4, Amenities = new[] { "Wi-Fi", "Air conditioning", "Parking" } },
             new { Name = "Forest Cabin", Location = "Carmel", Region = "North", ImageUrl = "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85", Price = 720m, Guests = 5, Amenities = new[] { "Wi-Fi", "Hot tub", "Air conditioning" } }
