@@ -31,6 +31,39 @@
 .boutique-home .book-btn {border-radius:6px}
 @media(max-width:600px){.boutique-home .hero-header{height:500px;min-height:0}.boutique-home .hero-content{padding:28px 22px 80px}.film-toggle{bottom:52px;left:16px}.boutique-home .section-title{margin-top:36px}}
 @media(prefers-reduced-motion:reduce){.hero-frame.active{animation:none}.hero-frame{transition:none}}
+
+.boutique-home,.boutique-home *{box-sizing:border-box}
+.boutique-home .hero-header{height:clamp(340px,55vh,620px);min-height:0;background-image:none!important;display:flex;align-items:center}
+.boutique-home .hero-header::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#10281dcc, #10281d33);pointer-events:none}
+.hero-film{z-index:-1;background:#18382b}
+.boutique-home .hero-content{padding:24px clamp(20px,6vw,80px);width:100%;max-width:1200px}
+.boutique-home .hero-content::before{display:none}
+.boutique-home .hero-content h1{font-size:clamp(2rem,4.6vw,4.5rem);max-width:650px;margin:10px 0}
+.boutique-home .hero-content p{font-size:clamp(.95rem,1.6vw,1.2rem);line-height:1.55;margin:0 0 18px}
+.film-controls{position:absolute;bottom:12px;left:16px;z-index:3;display:flex;align-items:center;gap:8px;direction:ltr}
+.film-controls button{border:1px solid #ffffff80;background:#18382bbd;color:white;border-radius:50%;width:34px;height:34px;padding:0;cursor:pointer;font-size:16px}
+.film-controls .film-toggle{position:static;width:34px;height:34px;padding:0}
+.film-dots{display:flex;gap:5px}.film-dots button{width:9px;height:9px;background:#ffffff70;border:0}.film-dots button[aria-current=true]{background:#f2d29b}
+.boutique-home .filter-card{position:relative;z-index:4;margin:16px 0 0}
+.boutique-home .container{width:min(1200px,94%);max-width:1200px;padding:0;margin:auto}
+@media(max-width:700px){
+.boutique-home .top-nav{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;flex-wrap:wrap}
+.boutique-home .logo{font-size:1.1rem;margin:0;white-space:nowrap}
+.boutique-home .nav-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;width:auto;margin:0;align-items:center}
+.boutique-home .nav-links a,.boutique-home .nav-links button{font-size:.75rem;padding:8px 10px;margin:0;width:auto}
+.boutique-home .hero-header{height:clamp(280px,43svh,390px);min-height:0}
+.boutique-home .hero-content{padding:16px 20px 42px}
+.boutique-home .hero-content h1{font-size:clamp(1.65rem,7vw,2.5rem);max-width:13em;line-height:1.16}
+.boutique-home .hero-content p{font-size:.9rem;max-width:23em}
+.hero-eyebrow{font-size:.72rem}.hero-cta{padding:10px 16px;font-size:.85rem}
+.boutique-home .filter-card{padding:14px;margin-top:12px}
+.boutique-home .filter-card h3{font-size:1rem;margin:0 0 10px}
+.boutique-home .filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.boutique-home .filter-grid input{grid-column:1/-1}
+.boutique-home .filter-grid input,.boutique-home .filter-grid select{width:100%;min-width:0;font-size:16px;padding:10px 8px}
+.boutique-home .section-title{font-size:1.4rem;margin:24px 0 8px}
+.home-intro{font-size:.9rem;margin-bottom:14px}
+}
 </style>
 </head>
 <body class="boutique-home">
@@ -49,14 +82,14 @@
 
     <!-- באנר כניסה ראשי בטבע -->
     <header class="hero-header">
-        <div class="hero-film" aria-hidden="true"><img class="hero-frame active" alt="" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img class="hero-frame" alt="" src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"></div>
+        <div class="hero-film" aria-hidden="true"><img class="hero-frame active" alt="" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img class="hero-frame" alt="" src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"><img class="hero-frame" alt="" src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"><img class="hero-frame" alt="" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"></div>
         <div class="hero-content">
             <span class="hero-eyebrow">טבע • שקט • חופש</span>
             <h1>החופשה הבאה שלכם מתחילה כאן</h1>
             <p>בקתות עץ, מרחבים ירוקים ורגעים של שקט. מצאו את המקום שמתאים לחופשה שלכם.</p>
             <a class="hero-cta" href="#search-area">גלו את הצימרים שלנו</a>
         </div>
-        <button class="film-toggle" type="button" aria-pressed="false">השהיית תנועה</button>
+        <div class="film-controls"><button type="button" class="film-prev" aria-label="תמונה קודמת">‹</button><div class="film-dots"></div><button type="button" class="film-next" aria-label="תמונה הבאה">›</button><button class="film-toggle" type="button" aria-label="השהיית תנועה" aria-pressed="false">Ⅱ</button></div>
     </header>
 
     <main class="container">
@@ -102,14 +135,14 @@
     <script src="app.js"></script>
 <script>
 (() => {
- const frames = [...document.querySelectorAll('.hero-frame')];
- const toggle = document.querySelector('.film-toggle');
- const motion = matchMedia('(prefers-reduced-motion: reduce)');
- let index=0, paused=motion.matches;
- function sync(){toggle.textContent=paused?'הפעלת תנועה':'השהיית תנועה';toggle.setAttribute('aria-pressed',String(paused));frames.forEach(f=>f.style.animationPlayState=paused?'paused':'running');}
- toggle.addEventListener('click',()=>{paused=!paused;sync();});
- sync();
- setInterval(()=>{if(paused||document.hidden)return;const next=(index+1)%frames.length;if(!frames[next].complete||!frames[next].naturalWidth)return;frames[index].classList.remove('active');frames[next].classList.add('active');index=next;sync();},6500);
+ const frames=[...document.querySelectorAll('.hero-frame')], toggle=document.querySelector('.film-toggle'), dots=document.querySelector('.film-dots');
+ let index=0, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const buttons=frames.map((f,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','תמונה '+(i+1));b.onclick=()=>show(i);dots.append(b);return b;});
+ function sync(){toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',paused?'הפעלת תנועה':'השהיית תנועה');toggle.setAttribute('aria-pressed',String(paused));frames.forEach(f=>f.style.animationPlayState=paused?'paused':'running');buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));}
+ function show(i){if(!frames[i].complete||!frames[i].naturalWidth)return false;frames[index].classList.remove('active');index=i;frames[index].classList.add('active');sync();return true;}
+ function step(d){for(let n=1;n<frames.length;n++){if(show((index+d*n+frames.length)%frames.length))break;}}
+ toggle.onclick=()=>{paused=!paused;sync();};document.querySelector('.film-prev').onclick=()=>step(-1);document.querySelector('.film-next').onclick=()=>step(1);
+ sync();setInterval(()=>{if(!paused&&!document.hidden)step(1);},4200);
 })();
 </script>
 </body>
