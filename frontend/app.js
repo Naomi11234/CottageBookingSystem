@@ -293,7 +293,7 @@ function renderCottages(cottages) {
                 </a>
 
                 <span class="badge-location">
-                    📍 ${escapeHtml(cottage.location)}
+                    📍 ${escapeHtml(cottage.location)} · ${escapeHtml(({North:"צפון",Center:"מרכז",South:"דרום"})[cottage.region] || "מרכז"))}
                 </span>
             </div>
 
@@ -434,16 +434,7 @@ function filterCottages() {
             name.includes(searchText) ||
             location.includes(searchText);
 
-        const regionNames = {
-            'הצפון': ['הצפון', 'צפון', 'north'],
-            'המרכז': ['המרכז', 'מרכז', 'center'],
-            'הדרום': ['הדרום', 'דרום', 'south']
-        };
-
-        const matchesRegion =
-            !region ||
-            (regionNames[region] || [region.toLowerCase()])
-                .some(value => location.includes(value));
+        const matchesRegion = !region || String(cottage.region || '').toLowerCase() === region.toLowerCase();
 
         const nightlyPrice = Number(cottage.pricePerNight);
 
