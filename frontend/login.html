@@ -18,11 +18,23 @@
     [hidden] { display: none !important; }
   </style>
     <link rel="stylesheet" href="responsive.css">
-</head>
+<style>
+body.auth-body{margin:0;background:#f8f5ee;color:#263b30;min-height:100vh;display:block}
+.auth-body *{box-sizing:border-box}
+.auth-body .auth-container{display:grid;grid-template-columns:1fr 1fr;max-width:1100px;width:calc(100% - 48px);margin:clamp(20px,6vh,70px) auto;padding:0;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 65px #243b3020}
+.auth-body .auth-box{padding:clamp(24px,5vw,64px);box-shadow:none;border:0;border-radius:0;width:100%;max-width:none}
+.auth-visual{min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;color:white;background:linear-gradient(0deg,#18382be0,transparent 80%),url('https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1200&q=85') center/cover,#36513e}
+.auth-visual h2{color:white;font-size:2.6rem;line-height:1.2;margin:10px 0}.auth-visual p{line-height:1.6;color:#fff}
+.auth-brand{color:#657b57;font-size:.85rem;letter-spacing:.08em;font-weight:700}.auth-body .auth-box h2{font-size:2rem;margin:12px 0;color:#243b30}.auth-sub{color:#657168;margin:0 0 24px}
+.auth-body .auth-tabs{background:#f0eee7;padding:5px;border-radius:12px;gap:4px}.auth-body .tab-btn{border:0;background:transparent;color:#435648;font-weight:700}.auth-body .tab-btn.active{background:#fff;color:#263b30;box-shadow:0 2px 8px #0001}
+.auth-body .form-group input{background:#fbfaf7;border:1px solid #d8dcd1;border-radius:10px;padding:13px;font-size:16px}.auth-body .form-group input:focus{outline:2px solid #78906a;outline-offset:1px}
+.auth-body .book-btn{background:#36543c;color:#fff;border-radius:10px;padding:14px;border:0;font-weight:700}.auth-body .auth-box a{color:#36543c}
+@media(max-width:720px){.auth-body .auth-container{display:flex;flex-direction:column;width:calc(100% - 24px);margin:12px auto;border-radius:16px}.auth-visual{min-height:150px;padding:20px;order:-1}.auth-visual h2{font-size:1.5rem}.auth-visual p{display:none}.auth-body .auth-box{padding:24px 20px}.auth-body .auth-box h2{font-size:1.6rem}}
+</style></head>
 <body class="auth-body">
   <div class="auth-container">
     <div class="auth-box">
-      <h2>🌲 נופש בקליק</h2>
+      <span class="auth-brand">נופש בקליק · חופשות בטבע</span><h2>ברוכים הבאים</h2><p class="auth-sub">התחברו או צרו חשבון כדי לתכנן את החופשה שלכם.</p>
       <div class="auth-tabs">
         <button type="button" id="login-tab" class="tab-btn active">התחברות</button>
         <button type="button" id="register-tab" class="tab-btn">הרשמה</button>
@@ -58,6 +70,7 @@
       </form>
       <p style="text-align:center;margin-top:25px"><a href="index.html">← חזרה לדף הבית</a></p>
     </div>
+    <aside class="auth-visual"><span>קצת שקט. הרבה טבע.</span><h2>המקום שלכם להתנתק מהשגרה</h2><p>גלו צימרים מיוחדים ותכננו את החופשה הבאה שלכם.</p></aside>
   </div>
   <script>
     'use strict';
@@ -139,6 +152,3 @@ const API_ROOT = 'https://cottagebookingsystem.onrender.com/api/Auth';
 </body>
 </html>
 
-<!-- Injection By NetFree -->
-<script src="https://netfree.link/injection-script/note-in-site.js" type="text/javascript" async  id="netfree-note-site" jsondata="%7B%22noteSite%22:%22%D7%9B%D7%93%D7%99%20%D7%A9%D7%94%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%94%D7%96%D7%94%20%D7%99%D7%97%D7%96%D7%A8%D7%95%20%D7%9E%D7%91%D7%93%D7%99%D7%A7%D7%94%2C%20%D7%99%D7%A9%20%D7%9C%D7%94%D7%92%D7%93%D7%99%D7%A8%20%5C%22%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A1%D7%A0%D7%9F%20%D7%AA%D7%95%D7%9B%D7%9F%20%D7%A9%D7%99%D7%93%D7%95%D7%A2%20%D7%9B%D7%90%D7%99%D7%A9%D7%99%20%D7%90%D7%95%20%D7%A4%D7%A8%D7%98%D7%99%5C%22%20%D7%91%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%A1%D7%99%D7%A0%D7%95%D7%9F%20%5B%5B%D7%A6%D7%90%D7%98_AI_%D7%91%D7%A0%D7%98%D7%A4%D7%A8%D7%99%7C%D7%94%D7%99%D7%9B%D7%A0%D7%A1%D7%95%20%D7%9C%D7%9B%D7%90%D7%9F%20%D7%9C%D7%94%D7%A1%D7%91%D7%A8%20%D7%9E%D7%A4%D7%95%D7%A8%D7%98%5D%5D%22%2C%22noteSiteEn%22:%22For%20images%20on%20this%20website%20to%20work%20you%20need%20to%20set%20%5C%22Filter%20content%20that%20is%20known%20as%20personal%20or%20private%5C%22%20%5B%5BAI_Chats_in_NetFree%7CClick%20here%20to%20read%20more%5D%5D%22%7D"></script><script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
-<script src="//netfree.link/injection-script/popup-card-init.js" type="text/javascript" async ></script>
