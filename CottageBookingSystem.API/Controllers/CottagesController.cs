@@ -116,6 +116,8 @@ public sealed class CottagesController(
         {
             Name = request.Name.Trim(),
             Location = request.Location.Trim(),
+            Region = request.Region,
+            ImageUrl = request.ImageUrl,
             PricePerNight = request.PricePerNight,
             MaxGuests = request.MaxGuests
         };
@@ -204,6 +206,8 @@ public sealed class CottagesController(
 
         cottage.Name = request.Name.Trim();
         cottage.Location = request.Location.Trim();
+        cottage.Region = request.Region;
+        cottage.ImageUrl = request.ImageUrl;
         cottage.PricePerNight = request.PricePerNight;
         cottage.MaxGuests = request.MaxGuests;
 
