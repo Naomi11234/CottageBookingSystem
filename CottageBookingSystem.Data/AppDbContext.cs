@@ -69,6 +69,14 @@ public class AppDbContext : DbContext
                 .IsRequired()
                 .HasMaxLength(250);
 
+            entity.Property(c => c.Region)
+                .IsRequired()
+                .HasMaxLength(20)
+                .HasDefaultValue("Center");
+
+            entity.Property(c => c.ImageUrl)
+                .HasMaxLength(1000);
+
             entity.Property(c => c.PricePerNight)
                 .HasPrecision(10, 2);
 
