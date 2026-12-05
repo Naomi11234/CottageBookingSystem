@@ -136,7 +136,17 @@
         }
     </style>
     <link rel="stylesheet" href="responsive.css">
-</head>
+<style>
+.admin-panel .admin-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-panel .admin-fields fieldset{grid-column:1/-1}
+.admin-panel .admin-fields select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;background:#faf9f5;font:inherit;color:#203b2d}
+.admin-panel .amenities-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.admin-panel .amenities-options label{margin:0;display:flex;align-items:center}
+.admin-panel .admin-actions button,.admin-panel .admin-item button{min-height:44px;font-weight:600}
+.admin-panel .edit-btn{background:#34543e}.admin-panel .secondary-btn{background:#e9e5da;color:#203b2d}
+.admin-panel .admin-box{border:1px solid #e3dac9;padding:clamp(18px,3vw,32px)}
+@media(max-width:650px){.admin-panel .admin-fields{grid-template-columns:1fr}.admin-panel .admin-item-actions{flex-wrap:wrap}}
+</style></head>
 <body>
     <header style="background: var(--primary-color, #1e392a); color: white; padding: 45px 20px; text-align: center;">
         <h1>⚙️ פאנל ניהול מערכת</h1>
