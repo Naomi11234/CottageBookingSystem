@@ -164,7 +164,7 @@ function getCottageImage(cottage) {
     const fallback =
         'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80';
 
-    const image = cottage.imageUrl || cottage.image;
+    const image = cottage.imageUrl || cottage.image || ({\n        North: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80',\n        Center: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80',\n        South: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=80'\n    })[cottage.region] || fallback;
 
     if (!image || typeof image !== 'string') {
         return fallback;
