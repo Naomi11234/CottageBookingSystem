@@ -1,0 +1,70 @@
+
+/* Responsive polish: preserve existing palette and functionality. */
+body { overflow-wrap: anywhere; }
+img { max-width: 100%; }
+input, select, textarea, fieldset { min-width: 0; max-width: 100%; }
+button, input, select, textarea { font-family: inherit; }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid #d97706; outline-offset: 3px; }
+.top-nav { gap: 16px; flex-wrap: wrap; }
+.nav-links { flex-wrap: wrap; min-width: 0; }
+.hero-content { padding: 24px 16px; max-width: 100%; }
+.hero-content h1 { font-size: clamp(1.8rem, 5vw, 3.5rem); }
+.hero-content p { font-size: clamp(1rem, 2.5vw, 1.35rem); }
+.hero-header { min-height: 280px; }
+.filter-grid > input, .filter-grid > select { flex: 1 1 240px; min-width: 0; }
+.cottages-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.cottage-card, .cottage-info, .field, .admin-fields > * { min-width: 0; }
+.card-footer, .admin-item-actions { flex-wrap: wrap; gap: 12px; }
+.section-title { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+.section-title::after { content: ""; display: block; width: 54px; height: 3px; border-radius: 4px; background: #d97706; margin: 14px auto 0; }
+.filter-card, .auth-box, .booking-card, .admin-box, main > .card { border: 1px solid #e3ebe5; box-shadow: 0 8px 28px rgba(30,57,42,.09); }
+.auth-body { background: radial-gradient(ellipse at top, #e4eee5, #f8fafc 65%); }
+.auth-box { border-top: 4px solid #1e392a; }
+.book-btn, .actions button, .actions .btn { transition: background .2s ease, box-shadow .2s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .book-btn:hover, .actions button:hover:not(:disabled) { box-shadow: 0 5px 15px rgba(30,57,42,.2); }
+}
+@media (max-width: 900px) {
+  .top-nav { position: relative; background: #1e392a; padding: 16px 24px !important; }
+  .hero-header { height: auto; min-height: 340px; }
+  .cottages-grid { gap: 20px; }
+}
+@media (max-width: 600px) {
+  .container { padding-inline: 14px; }
+  .top-nav { flex-direction: column; align-items: stretch; padding: 14px !important; gap: 12px; }
+  .logo { font-size: 1.35rem; justify-content: center; }
+  .nav-links { justify-content: center; gap: 8px; }
+  .nav-links a, .nav-links button, .nav-links span { font-size: .9rem; padding: 9px 12px; max-width: 100%; }
+  .hero-header { min-height: 260px; }
+  .filter-card { margin-top: -24px; padding: 18px; }
+  .filter-grid { flex-direction: column; gap: 10px; }
+  .filter-grid > input, .filter-grid > select { flex: 0 0 auto; width: 100%; }
+  .section-title { margin: 36px 0 22px; }
+  .cottages-grid { gap: 16px; margin-bottom: 36px; }
+  .cottage-img-wrapper { height: clamp(180px, 58vw, 240px); }
+  .cottage-info, .booking-card, .admin-box, .auth-box { padding: 18px; }
+  .card-footer .book-btn { flex: 1 1 120px; }
+  .auth-container { margin: 24px auto; padding: 14px; }
+  .auth-tabs { gap: 8px; }
+  .tab-btn { min-width: 0; }
+  .admin-panel { padding-inline: 12px; margin-top: 24px; }
+  .admin-item { padding: 12px; }
+  .admin-item-actions, .admin-actions { flex-wrap: wrap; }
+  .bookings-message { padding: 32px 16px; }
+  header:not(.hero-header) { flex-wrap: wrap; }
+  .booking-form { grid-template-columns: minmax(0, 1fr); }
+  .calendar-wrapper { padding: 8px; min-width: 0; }
+  .calendar-weekdays, .calendar-days { gap: 3px; }
+  .calendar-header { gap: 6px; }
+  .calendar-header h3 { text-align: center; }
+  .calendar-nav { flex: 0 0 36px; width: 36px; height: 36px; }
+  .calendar-weekdays { font-size: 12px; }
+  .calendar-legend { gap: 8px; }
+  .actions > button, .actions > .btn { flex: 1 1 140px; text-align: center; }
+  footer { padding: 24px 16px; margin-top: 40px; }
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px; }
+}
+@media (hover: none) { .cottage-card:hover, .cottage-card:hover .cottage-img-wrapper img { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
