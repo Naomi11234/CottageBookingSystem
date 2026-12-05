@@ -3,7 +3,7 @@ const API_BASE_URL = 'https://cottagebookingsystem.onrender.com/api';
 let allCottages = [];
 
 document.addEventListener('DOMContentLoaded', async () => {
-    updateNavAuth();
+    try { updateNavAuth(); } catch (error) { console.warn(error); }
 
     if (document.getElementById('cottages-grid')) {
         // Always show the full catalogue first; filtering is an optional next step.
@@ -80,7 +80,7 @@ function updateNavAuth() {
 
 async function apiRequest(url, options = {}) {
     const headers = {
-        'Content-Type': 'application/json',
+        ...(options.body ? {'Content-Type': 'application/json'} : {}),
         ...(options.headers || {})
     };
 
@@ -134,7 +134,7 @@ async function apiRequest(url, options = {}) {
 async function fetchAllCottages() {
     const cottages = [];
     let pageNumber = 1;
-    const pageSize = 100;
+    const pageSize = 20;
 
     while (true) {
         const result = await apiRequest(
