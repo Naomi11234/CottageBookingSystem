@@ -66,12 +66,12 @@
 }
 </style>
 <style>
-.boutique-home #cottages-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.boutique-home #cottages-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 .boutique-home .cottage-card{min-width:0;height:auto}
-.boutique-home .cottage-img-wrapper{height:220px;aspect-ratio:auto}
+.boutique-home .cottage-img-wrapper{height:220px;aspect-ratio:auto;flex-shrink:0}
 .boutique-home .cottage-img-wrapper img{height:100%;width:100%;object-fit:cover}
 .boutique-home .cottage-info{padding:18px;min-height:0}
-.boutique-home .card-footer{margin-top:12px;padding-top:12px}
+.boutique-home .card-footer{margin-top:auto;padding-top:12px}
 .boutique-home .admin-add-card{grid-column:1/-1;min-height:0!important;height:auto!important}
 .boutique-home .admin-add-card>div{padding:10px 18px!important;display:flex;align-items:center;gap:10px}
 .boutique-home .admin-add-card h3{margin:0!important}
