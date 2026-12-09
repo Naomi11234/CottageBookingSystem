@@ -127,6 +127,12 @@ using (var schemaScope = app.Services.CreateScope())
     var database = schemaScope.ServiceProvider.GetRequiredService<AppDbContext>();
     if (databaseProvider == "PostgreSql")
     {
+        // Opt in for databases managed by EF, including a new empty database.
+        if (app.Configuration.GetValue<bool>("ApplyPostgresMigrations"))
+        {
+            await database.Database.MigrateAsync();
+        }
+
         await database.Database.ExecuteSqlRawAsync("""
             ALTER TABLE "Cottages" ADD COLUMN IF NOT EXISTS "Region" character varying(20) NOT NULL DEFAULT 'Center';
             ALTER TABLE "Cottages" ADD COLUMN IF NOT EXISTS "ImageUrl" character varying(1000);
